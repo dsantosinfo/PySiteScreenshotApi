@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+redis
+rq
+playwright==1.40.0
+python-dotenv
+httptools

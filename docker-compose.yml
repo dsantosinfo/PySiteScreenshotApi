@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # 1. Serviço Redis
+  redis:
+    image: redis:7-alpine
+    container_name: pyscreenshot-redis
+    ports:
+      # Expõe o Redis no host para debug (opcional)
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: always
+
+  # 2. Serviço da API (FastAPI)
+  api:
+    build: .
+    container_name: pyscreenshot-api
+    # Comando para iniciar o servidor Uvicorn
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      # Monta o código local no contêiner para "hot-reload"
+      # (Remova em produção)
+      - .:/app
+    env_file: .env
+    depends_on:
+      - redis
+    restart: always
+
+  # 3. Serviço do Worker (RQ)
+  worker:
+    build: .
+    container_name: pyscreenshot-worker
+    # Comando para iniciar o worker (usando o worker.py revertido)
+    command: python worker.py
+    volumes:
+      # Monta o código local para pegar alterações
+      # (Remova em produção)
+      - .:/app
+    env_file: .env
+    depends_on:
+      - redis
+    restart: always
+
+# Define um volume nomeado para persistir os dados do Redis
+volumes:
+  redis_data:

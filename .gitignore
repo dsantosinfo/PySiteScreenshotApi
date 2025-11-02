@@ -1,0 +1,46 @@
+# Arquivos de Ambiente Virtual (venv)
+venv/
+.venv/
+env/
+.env/
+
+# Arquivos de Ambiente
+# NUNCA comite suas chaves de API ou configurações secretas!
+.env
+*.env
+
+# Cache do Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Arquivos de instalação do Pip
+*.egg-info/
+.eggs/
+
+# Arquivos de IDE e Sistema
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Arquivos de Teste e Cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+pytest-report.html
+
+# Logs
+*.log
+
+# Docker
+# Ignora arquivos gerados pelo docker-compose (se não forem de código-fonte)
+docker-compose.override.yml
+docker-compose.yml.local
+
+# Arquivos de Build
+build/
+dist/
